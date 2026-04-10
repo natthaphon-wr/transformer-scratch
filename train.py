@@ -6,7 +6,6 @@ import time
 
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader
 
 from data import CustomDataset
@@ -87,6 +86,7 @@ if __name__ == "__main__":
   optimizer = torch.optim.AdamW(model.parameters(), lr = lr)
   loss_func = nn.CrossEntropyLoss()
   params_trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
+  logging.info(f"Model with positional encoding: {pos_encode}, no. of heads: {num_heads}")
   logging.info(f"Total number of trainable model parameters: {params_trainable}")
 
   # Training
@@ -95,7 +95,7 @@ if __name__ == "__main__":
   train_accuracies = []
   val_accuracies = []
 
-  logging.info("\nTraining ....")
+  logging.info("Training ....")
   start_time = time.time()
   for e in range(epoch):
     model.train()
@@ -128,14 +128,13 @@ if __name__ == "__main__":
     avg_val_loss, val_accuracy = evaluate_model(model, val_loader, loss_func, device)
     val_losses.append(avg_val_loss)
     val_accuracies.append(val_accuracy)
-    logging.info(f"""Epoch {e+1} | Train Loss: {avg_train_loss:.4f} | Train Acc: {train_accuracy:.2f}% | 
-                Val Loss: {avg_val_loss:.4f} | Val Acc: {val_accuracy:.2f}%""")
+    logging.info(f"Epoch {e+1} | Train Loss: {avg_train_loss:.4f} | Train Acc: {train_accuracy:.2f}% | Val Loss: {avg_val_loss:.4f} | Val Acc: {val_accuracy:.2f}%")
   end_time = time.time() 
   training_time = end_time - start_time
   logging.info(f"Training Time: {training_time:.2f} seconds")
 
   # Evaluation model
-  logging.info(f"\nTesting ....")
+  logging.info(f"Testing ....")
   avg_test_loss, test_accuracy = evaluate_model(model, test_loader, loss_func, device)
   logging.info(f"Test Loss: {avg_test_loss:.4f} | Test Accuracy: {test_accuracy:.2f}%")
 
@@ -151,8 +150,9 @@ if __name__ == "__main__":
   learning_df.to_csv(output_path + "/learning.csv")
   results_path = output_path + "/results.txt"
   with open(results_path, 'w') as f:
+    f.write(f"Model with positional encoding: {pos_encode}, no. of heads: {num_heads}\n")
     f.write(f"Total number of trainable model parameters: {params_trainable}\n")
     f.write(f"Training time: {training_time}\n")
     f.write(f"Test loss: {avg_test_loss:.4f}\n")
     f.write(f"Test accuracy: {test_accuracy:.2f}%\n")
-  logging.info("\nCompleted save model and training results")
+  logging.info("Completed save model and training results")

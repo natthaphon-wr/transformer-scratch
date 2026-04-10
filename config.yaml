@@ -1,0 +1,17 @@
+seed: 37
+
+path:
+  data_path: 
+  output_path: 
+
+data:
+  batch_size: 32
+  vocab_size: 5
+  seq_length: 20
+
+model:
+  embedding_dim: 64
+  num_heads: 4
+  pos_encode: 1
+  lr: 0.001
+  epoch: 10

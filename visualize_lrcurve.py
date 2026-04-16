@@ -9,22 +9,22 @@ logging.basicConfig(
 )
 
 def plot_model_learning_curves(ax_loss, ax_acc, model_df, model_name):
-    ax_loss.plot(model_df["epoch"], model_df["train_loss"], label="Train")
-    ax_loss.plot(model_df["epoch"], model_df["val_loss"], label="Validation")
-    ax_loss.set_title(f"Model {model_name} Loss")
-    ax_loss.set_ylabel("Loss")
-    ax_loss.legend(loc="lower left")
-    ax_loss.set_xticks(model_df["epoch"])
-    ax_loss.set_ylim(0, 0.5)
+  ax_loss.plot(model_df["epoch"], model_df["train_loss"], label="Train")
+  ax_loss.plot(model_df["epoch"], model_df["val_loss"], label="Validation")
+  ax_loss.set_title(f"Model {model_name} Loss")
+  ax_loss.set_ylabel("Loss")
+  ax_loss.legend(loc="lower left")
+  ax_loss.set_xticks(model_df["epoch"])
+  ax_loss.set_ylim(0, 0.5)
 
-    ax_acc.plot(model_df["epoch"], model_df["train_accuracy"], label="Train")
-    ax_acc.plot(model_df["epoch"], model_df["val_accuracy"], label="Validation")
-    ax_acc.set_title(f"Model {model_name} Accuracy")
-    ax_acc.set_xlabel("Epoch")
-    ax_acc.set_ylabel("Accuracy (%)")
-    ax_acc.legend(loc="lower left")
-    ax_acc.set_xticks(model_df["epoch"])
-    ax_acc.set_ylim(75, 100)
+  ax_acc.plot(model_df["epoch"], model_df["train_accuracy"], label="Train")
+  ax_acc.plot(model_df["epoch"], model_df["val_accuracy"], label="Validation")
+  ax_acc.set_title(f"Model {model_name} Accuracy")
+  ax_acc.set_xlabel("Epoch")
+  ax_acc.set_ylabel("Accuracy (%)")
+  ax_acc.legend(loc="lower left")
+  ax_acc.set_xticks(model_df["epoch"])
+  ax_acc.set_ylim(75, 100)
 
 
 if __name__ == "__main__":

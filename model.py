@@ -75,9 +75,9 @@ class Classifier(nn.Module):
   def forward(self, x, mask):
     # Token and positional embedding
     if self.pos_encode:
-        x = self.embedding(x) + self.pos_emb
+      x = self.embedding(x) + self.pos_emb
     else:
-        x = self.embedding(x)
+      x = self.embedding(x)
 
     # Transformer block
     x = self.block(x, mask)

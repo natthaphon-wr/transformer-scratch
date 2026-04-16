@@ -45,7 +45,7 @@ if __name__ == "__main__":
 
   # Read YAML configuration
   with open(config_path, "r") as f:
-      config = yaml.safe_load(f)
+    config = yaml.safe_load(f)
   seed = config["seed"]
   data_path = config["path"]["data_path"]
   output_path = config["path"]["output_path"]
